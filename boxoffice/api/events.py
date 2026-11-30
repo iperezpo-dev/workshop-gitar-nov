@@ -14,7 +14,7 @@ def event_json(event: Event) -> dict:
         "name": event.name,
         "venue": event.venue,
         "starts_at": event.starts_at.isoformat(),
-        "price_cents": event.price_cents,
+        "price_cents": pricing.ticket_price_cents(event),
         "service_fee_cents": pricing.SERVICE_FEE_CENTS,
         "tickets_left": event.capacity - store().tickets_sold(event.id),
     }

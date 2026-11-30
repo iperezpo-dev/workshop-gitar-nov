@@ -4,6 +4,11 @@ from boxoffice.models import Event
 SERVICE_FEE_CENTS = 350
 
 
+def ticket_price_cents(event: Event) -> int:
+    """All-in price per ticket: face value plus mandatory fees."""
+    return event.price_cents + SERVICE_FEE_CENTS
+
+
 def service_fee_cents(quantity: int) -> int:
     """Service fee for an order of `quantity` tickets."""
     return SERVICE_FEE_CENTS * quantity
